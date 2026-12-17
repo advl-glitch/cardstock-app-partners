@@ -34,7 +34,7 @@ function doGet(e) {
     if (!action) {
       return HtmlService
         .createHtmlOutputFromFile('retailer')
-        .setTitle('Prints by Angel — Retail Partner Stock')
+        .setTitle('Angel Letterpress — Retail Partner Stock')
         .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
     }
 
@@ -516,11 +516,11 @@ function sendRetailerConfirmation(orderId, orderData, subTotal, taxAmount, estTo
 
     MailApp.sendEmail({
       to:      orderData.submitterEmail,
-      subject: `Your ${isWholesale ? 'wholesale order' : 'restock request'} — Prints by Angel`,
+      subject: `Your ${isWholesale ? 'wholesale order' : 'restock request'} — Angel Letterpress`,
       htmlBody: `
         <div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;color:#3D2B1F;">
           <div style="background:#2C1F17;padding:24px;text-align:center;">
-            <h1 style="color:#F0E6D3;margin:0;">✦ Prints by Angel</h1>
+            <h1 style="color:#F0E6D3;margin:0;">✦ Angel Letterpress</h1>
             <p style="color:#C4A882;margin:4px 0 0;">
               ${isWholesale ? 'Wholesale Order Confirmation' : 'Restock Request Received'}
             </p>
@@ -550,7 +550,7 @@ function sendRetailerConfirmation(orderId, orderData, subTotal, taxAmount, estTo
               </div>
             ` : '<p><em>Consignment restock — no payment required at this time.</em></p>'}
             <p style="margin-top:24px;">Thanks for partnering with us! 🖤</p>
-            <p>— Angel, Prints by Angel</p>
+            <p>— Angel, Angel Letterpress</p>
           </div>
         </div>
       `
